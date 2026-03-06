@@ -1,6 +1,6 @@
 ---
 name: github-stars
-description: Динамика звёзд репозиториев из GitHub
+description: Динамика звёзд репозиториев из GitHub API
 ---
 
 ## Когда использовать
@@ -38,28 +38,34 @@ php .opencode/skills/github-stars/stars.php -c repo1,repo2
 
 # Топ репозиториев по звёздам
 php .opencode/skills/github-stars/stars.php --top 20
+
+# Для конкретного репозитория
+php .opencode/skills/github-stars/stars.php --repo my-project
 ```
 
 ## Результат
 
 `github_reports/YYYY-MM-DD/`:
-- `github_stars_history_YYYY-MM-DD_HH-MM-SS.csv` / `.md`
-- `github_stars_compare_YYYY-MM-DD_HH-MM-SS.csv` / `.md`
-- `github_stars_top_YYYY-MM-DD_HH-MM-SS.csv` / `.md`
+- `github_stars_history_YYYY-MM-DD_HH-MM-SS.csv` / `.md` — история звёзд
+- `github_stars_compare_YYYY-MM-DD_HH-MM-SS.csv` / `.md` — сравнение репозиториев
+- `github_stars_top_YYYY-MM-DD_HH-MM-SS.csv` / `.md` — топ репозиториев
 
 ### Поля в отчёте history
 
 | Поле | Описание |
 |------|----------|
 | `date` | Дата |
-| `stars` | Звёзды |
+| `new_stars` | Новые звёзды за день |
+| `total_stars` | Всего звёзд |
 
 ### Поля в отчёте compare
 
 | Поле | Описание |
 |------|----------|
 | `repo` | Репозиторий |
-| `stars` | Звёззд |
+| `stars` | Звёзды |
+| `forks` | Форки |
+| `watchers` | Вотчеры |
 
 ### Поля в отчёте top
 
@@ -69,3 +75,7 @@ php .opencode/skills/github-stars/stars.php --top 20
 | `stars` | Звёзды |
 | `forks` | Форки |
 | `language` | Язык |
+
+## Ограничения
+
+⚠️ GitHub API возвращает ограниченное количество данных о звёздах (последние 100).
